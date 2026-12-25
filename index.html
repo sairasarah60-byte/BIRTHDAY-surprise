@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aap Ke Naam ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#100d1d;--panel:#1d172d;--pink:#f3a9bd;
+ --gold:#e8ca91;--cream:#fff3e7;--muted:#c8b9ca;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at top,#35203d,#100d1d 65%);
+ color:var(--cream);font-family:Poppins,sans-serif;
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:47px 47px;
+}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;color:#f6dca8;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
+main{position:relative;z-index:2;max-width:760px;margin:auto;padding:22px 17px 60px}
+.screen{display:none;min-height:88vh;align-items:center;justify-content:center;text-align:center;flex-direction:column;animation:appear .7s ease}
+.screen.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:10px;margin-bottom:17px}
+h1,h2{font-family:"Playfair Display",serif;font-weight:500}
+h1{font-size:clamp(39px,8vw,68px);line-height:1.13;margin:8px 0 20px}
+h2{font-size:clamp(29px,6vw,43px);margin:8px 0 20px}
+p{color:var(--muted);line-height:2;font-size:14px;max-width:590px}
+.highlight{color:var(--pink)}
+.gold{color:var(--gold)}
+.card{
+ width:100%;padding:30px 24px;border:1px solid #70516c;
+ border-radius:25px;background:linear-gradient(145deg,#2a2038dd,#171322ee);
+ box-shadow:0 20px 60px #0005;margin:15px 0;
+}
+button{
+ border:1px solid #e6c68e;background:linear-gradient(110deg,#e7c58d,#f5d9b6);
+ color:#281b2a;padding:13px 24px;border-radius:30px;
+ font-family:Poppins,sans-serif;font-size:13px;font-weight:600;
+ cursor:pointer;margin:7px;transition:.25s;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 8px 25px #e8ca9144}
+button.secondary{background:transparent;color:var(--cream);border-color:#856b83}
+input{
+ background:#171222;border:1px solid #80647f;color:white;
+ border-radius:30px;padding:14px 18px;text-align:center;
+ font:inherit;width:min(270px,90%);outline:none;margin:12px;
+}
+.heart{font-size:65px;color:var(--pink);animation:beat 1.3s infinite}
+@keyframes beat{50%{transform:scale(1.16)}}
+.divider{width:75px;height:1px;background:var(--gold);margin:20px auto}
+.small{font-size:11px;letter-spacing:1px;color:#bba9bb}
+.gift{font-size:65px;cursor:pointer;transition:.3s;display:inline-block}
+.gift:hover{transform:rotate(-9deg) scale(1.12)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;width:100%}
+.tile{padding:20px 12px;border-radius:18px;background:#30233c;border:1px solid #654a68;cursor:pointer}
+.tile b{display:block;color:var(--gold);font-family:"Playfair Display";font-size:19px;margin-bottom:8px}
+.tile span{font-size:12px;color:var(--muted)}
+.letter{background:#f5e6d4;color:#493345;padding:28px;border-radius:5px;box-shadow:8px 10px 0 #8e657b;transform:rotate(-1deg);text-align:left}
+.letter p{color:#594451}
+.poem{font-family:"Playfair Display",serif;font-size:20px;line-height:2;color:#f5d8e3}
+.teddy{font-size:60px;display:inline-block;animation:float 2s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-10px) rotate(3deg)}}
+.progress{height:3px;background:#392b42;border-radius:10px;margin:0 0 20px;overflow:hidden}
+#bar{height:100%;background:var(--gold);width:0;transition:.4s}
+footer{color:#8d7c91;font-size:10px;text-align:center;padding:25px}
+#toast{position:fixed;z-index:10;bottom:20px;left:50%;transform:translateX(-50%);background:#f3d5b0;color:#291c2b;padding:12px 20px;border-radius:25px;display:none;font-size:12px}
+.confetti{position:fixed;z-index:9;top:-20px;font-size:20px;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
+@media(max-width:500px){.card{padding:25px 17px}main{padding:15px 13px}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="toast"></div>
+<main>
+<div class="progress"><div id="bar"></div></div>
+
+<section class="screen active" id="s0">
+ <div class="eyebrow">Aik khaas paighaam</div>
+ <div class="heart">♡</div>
+ <h1>Aap Ke Naam<br><span class="highlight">Ek Chhoti Si Duniya</span></h1>
+ <p>Kuch log zindagi mein sirf aatay nahi... apni jagah bana letay hain.</p>
+ <div class="divider"></div>
+ <p class="small">Yeh chhoti si duniya sirf aik khaas shakhs ke liye hai.</p>
+ <button onclick="next()">Darwaza Kholein ♡</button>
+</section>
+
+<section class="screen" id="s1">
+ <div class="eyebrow">Pehla qadam</div>
+ <h2>Aik chhota sa raaz...</h2>
+ <p>Is duniya mein daakhil honay ke liye aik chhota sa password hai.</p>
+ <div class="card">
+  <div class="heart">♥</div>
+  <input id="pass" type="password" placeholder="Password likhein">
+  <br><button onclick="unlock()">Dil ka raaz kholein</button>
+  <p id="error"></p>
+ </div>
+</section>
+
+<section class="screen" id="s2">
+ <div class="eyebrow">Welcome</div>
+ <h1>Khush aamdeed<br><span class="highlight">Meri Jaan!</span></h1>
+ <p>Aap aa gaye... ab is kahani ka har safha aur khoobsurat ho gaya.</p>
+ <div class="heart">♥</div>
+ <button onclick="next()">Aagay chalte hain</button>
+</section>
+
+<section class="screen" id="s3">
+ <div class="eyebrow">Aik khoobsurat tareekh</div>
+ <h2>26 December</h2>
+ <p>Yeh sirf calendar ka aik din nahi. Yeh woh din hai jis par aik bohat khaas shakhs duniya mein aaya.</p>
+ <div class="card">
+  <div style="font-size:50px">🎂</div>
+  <h2 class="gold">Happy Birthday!</h2>
+  <p>Aap ka har naya saal pehlay se zyada khushiyon, sukoon aur kamyabi se bhara ho.</p>
+ </div>
+ <button onclick="next()">Birthday ka safar</button>
+</section>
+
+<section class="screen" id="s4">
+ <div class="eyebrow">Aaj ki pehli wish</div>
+ <h2>Aankhein band karein...</h2>
+ <p>Aik gehri saans lein. Dil mein apni sab se pyari dua maangein.</p>
+ <div class="card">
+  <div class="gift" onclick="wish()">🕯️</div>
+  <p>Is candle par tap karein aur apni wish bhejein.</p>
+  <p id="wishout" class="gold"></p>
+ </div>
+ <button onclick="next()">Meri wish qabool ho</button>
+</section>
+
+<section class="screen" id="s5">
+ <div class="eyebrow">Teen chhupay tohfay</div>
+ <h2>Aap ke liye gifts</h2>
+ <p>Har gift mein aik chhoti si baat chhupi hai. Teeno ko kholna zaroori hai!</p>
+ <div class="boxes">
+  <div class="tile" onclick="openGift(0)"><div class="gift">🎁</div><b>Gift 1</b><span>Tap to open</span></div>
+  <div class="tile" onclick="openGift(1)"><div class="gift">🎀</div><b>Gift 2</b><span>Tap to open</span></div>
+  <div class="tile" onclick="openGift(2)"><div class="gift">💝</div><b>Gift 3</b><span>Tap to open</span></div>
+ </div>
+ <p id="giftout" class="gold"></p>
+ <button onclick="next()">Agla surprise</button>
+</section>
+
+<section class="screen" id="s6">
+ <div class="eyebrow">Aik chhoti si muskurahat</div>
+ <h2>Aik zaroori announcement!</h2>
+ <div class="card">
+  <div style="font-size:55px">📢</div>
+  <h2 class="highlight">Attention please!</h2>
+  <p>Aap ko ittila di jati hai ke aaj ke din nakhray karna, udaas rehna aur birthday bhool jana sakhti se mana hai!</p>
+  <p class="gold">Saza: Aik extra hug aur bohat saari muskurahatein. 😄</p>
+ </div>
+ <button onclick="next()">Hahaha, theek hai!</button>
+</section>
+
+<section class="screen" id="s7">
+ <div class="eyebrow">Aik khat</div>
+ <h2>Dil se likha hua...</h2>
+ <div class="letter">
+  <p>Assalam o Alaikum!</p>
+  <p>Kabhi kabhi alfaaz kam par jatay hain. Kuch ehsaas aisay hotay hain jinhein bayan karna asaan nahi hota.</p>
+  <p>Bas itna kehna hai ke Aap ki khushi mere liye bohat ahmiyat rakhti hai. Allah kare Aap ki zindagi mein kabhi umeed ki roshni kam na ho.</p>
+  <p>Har mushkil ke baad asaani ho, har dua mein khair ho aur har subah aik nayi muskurahat laaye.</p>
+  <p>Hamesha khush rahein. ♡</p>
+ </div>
+ <button onclick="next()">Agla safha</button>
+</section>
+
+<section class="screen" id="s8">
+ <div class="eyebrow">Kuch alfaaz</div>
+ <h2>Aap ke liye chand lines</h2>
+ <div class="card poem">
+  Aap ki muskurahat se roshan rahein raaste,<br>
+  Aap ke khwabon ko mil jaayein naye waaste.<br>
+  Har dua mein ho khair ka aik naya safar,<br>
+  Aap ke naam ho khushiyon ka har aik pehar.
+ </div>
+ <p>Kuch baatein dil mein rehti hain, aur kuch dua ban jaati hain.</p>
+ <button onclick="next()">Aur bhi hai...</button>
+</section>
+
+<section class="screen" id="s9">
+ <div class="eyebrow">Das khoobsurat wajahain</div>
+ <h2>Aap ki 10 achhi baatein</h2>
+ <div class="card" style="text-align:left">
+  <p>01. Aap ka apna andaaz.</p>
+  <p>02. Aap ki muskurahat.</p>
+  <p>03. Aap ka khayal rakhna.</p>
+  <p>04. Aap ki baaton ka sukoon.</p>
+  <p>05. Aap ki mehnat.</p>
+  <p>06. Aap ke khoobsurat khwab.</p>
+  <p>07. Aap ka hosla.</p>
+  <p>08. Aap ki saadgi.</p>
+  <p>09. Aap ka apnon ke liye sochna.</p>
+  <p>10. Aur sab se khaas... Aap ka Aap hona!</p>
+ </div>
+ <button onclick="next()">Agla surprise</button>
+</section>
+
+<section class="screen" id="s10">
+ <div class="eyebrow">Chhoti si duniya</div>
+ <h2>Hum aik team hain</h2>
+ <div class="card">
+  <div class="teddy">🧸 💗 🧸</div>
+  <p>Naraz na hua karein na... Agar hum hi aik doosray se naraz hotay rahain gay to duniya kaise jeetein gay?</p>
+  <p>Hum nay to saath zindagi guzarni hay. Choti choti baaton ko chhor kar aik doosray ka haath pakar kar chalna hay.</p>
+  <p>Agar kabhi main naraz ho jaun to pyaar say mana li jiye ga... aur agar Aap naraz hon to main bhi Aap ko mananay ki poori koshish karungi.</p>
+  <p class="gold">Hum dono aik team hain. Duniya jeetni hay, aapas mein nahi haarna. ❤️</p>
+ </div>
+ <button onclick="next()">Pakka? ♡</button>
+</section>
+
+<section class="screen" id="s11">
+ <div class="eyebrow">Aik chhota sa game</div>
+ <h2>Dil tak pohanchain</h2>
+ <p>Teer ko sahi nishanay par pohanchanay ki koshish karein!</p>
+ <div class="card">
+  <div style="font-size:50px">🏹</div>
+  <div id="target" style="font-size:65px">♡</div>
+  <button onclick="hit()">Dil par nishana lagayein</button>
+  <p id="gameout"></p>
+ </div>
+ <button onclick="next()">Game complete!</button>
+</section>
+
+<section class="screen" id="s12">
+ <div class="eyebrow">Aap ke liye paanch duas</div>
+ <h2>Allah se meri dua</h2>
+ <div class="card" style="text-align:left">
+  <p>🤲 Allah Aap ko sehat, afiyat aur lambi khushhaal zindagi ata farmaye.</p>
+  <p>🤲 Aap ke rizq mein barkat aur kaam mein kamyabi ata farmaye.</p>
+  <p>🤲 Aap ko har pareshani aur buri nazar se mehfooz rakhe.</p>
+  <p>🤲 Aap ke dil ko sukoon aur chehray ko muskurahat ata farmaye.</p>
+  <p>🤲 Aap ki jaiz khwahishaat aur achhi duas qabool farmaye. Ameen.</p>
+ </div>
+ <button onclick="next()">Ameen sum Ameen</button>
+</section>
+
+<section class="screen" id="s13">
+ <div class="eyebrow">Love coupons</div>
+ <h2>Aap ke special coupons</h2>
+ <p>In coupons ko kabhi bhi redeem kiya ja sakta hai. 😄</p>
+ <div class="boxes">
+  <div class="tile" onclick="coupon('Aik extra hug! 🤗')"><b>🤗 Hug</b><span>Redeem karein</span></div>
+  <div class="tile" onclick="coupon('Aaj koi narazgi nahi! ❤️')"><b>❤️ No Narazgi</b><span>Redeem karein</span></div>
+  <div class="tile" onclick="coupon('Aaj sirf Aap ki pasand! 🌹')"><b>🌹 Your Choice</b><span>Redeem karein</span></div>
+  <div class="tile" onclick="coupon('Aik special tareef! ✨')"><b>✨ Compliment</b><span>Redeem karein</span></div>
+ </div>
+ <p id="couponout" class="gold"></p>
+ <button onclick="next()">Next</button>
+</section>
+
+<section class="screen" id="s14">
+ <div class="eyebrow">Aik chhoti si baat</div>
+ <h2>Jab kabhi din mushkil ho...</h2>
+ <div class="card">
+  <div class="heart">♡</div>
+  <p>Yaad rakhiye ga, har din aik jaisa nahi hota. Kabhi thakan hogi, kabhi pareshani, kabhi cheezain plan ke mutabiq nahi hongi.</p>
+  <p>Lekin Aap ka hosla bohat qeemti hai. Apne aap par yaqeen rakhiye. Aahista chalna bhi chalna hi hota hai.</p>
+  <p class="gold">Aap bohat kuch kar saktay hain. Bas himmat nahi chhorni.</p>
+ </div>
+ <button onclick="next()">Yaad rakhunga!</button>
+</section>
+
+<section class="screen" id="s15">
+ <div class="eyebrow">Random wish machine</div>
+ <h2>Aaj ki khaas wish</h2>
+ <div class="card">
+  <div style="font-size:55px">✨</div>
+  <p id="randomwish" class="gold">Button dabayein aur aik nayi wish paayein.</p>
+  <button onclick="randomWish()">Meri wish batayein</button>
+ </div>
+ <button onclick="next()">Aagay</button>
+</section>
+
+<section class="screen" id="s16">
+ <div class="eyebrow">Aik wada</div>
+ <h2>Chhoti chhoti khushiyan</h2>
+ <div class="card">
+  <p>Wada yeh nahi ke kabhi koi mushkil nahi aaye gi.</p>
+  <p>Wada yeh hai ke mushkil waqt mein sabr, samajh aur izzat ke saath aik doosray ka saath denay ki koshish karein gay.</p>
+  <p>Ghalti ho to maafi, udaasi ho to tasalli, aur khushi ho to mil kar shukar.</p>
+  <p class="gold">Mohabbat sirf khoobsurat alfaaz nahi, khoobsurat rawayya bhi hai. ♡</p>
+ </div>
+ <button onclick="next()">Agla safha</button>
+</section>
+
+<section class="screen" id="s17">
+ <div class="eyebrow">Aap ka certificate</div>
+ <h2>Officially Special Person!</h2>
+ <div class="card" style="border:2px solid var(--gold)">
+  <div style="font-size:55px">🏆</div>
+  <p class="gold">CERTIFICATE OF APPRECIATION</p>
+  <h2>Aap ke naam</h2>
+  <div class="divider"></div>
+  <p>Yeh certificate us shakhs ke naam jo apni mojoodgi se zindagi mein aik khaas jagah rakhta hai.</p>
+  <h2 class="highlight">One of a Kind ♡</h2>
+  <p>Issued with love, duas and lots of good wishes.</p>
+  <p class="small">26 DECEMBER 2026</p>
+ </div>
+ <button onclick="next()">Aakhri surprise</button>
+</section>
+
+<section class="screen" id="s18">
+ <div class="eyebrow">Aakhri safha</div>
+ <div class="heart">♥</div>
+ <h1>Happy Birthday<br><span class="highlight">Mere Humdum!</span></h1>
+ <p>Allah kare Aap ki zindagi ka har aanay wala din pehlay se behtar ho. Aap hamesha khush, mehfooz aur kamyaab rahein.</p>
+ <div class="divider"></div>
+ <h2 class="gold">Aap bohat khaas hain. ♡</h2>
+ <p>Yeh chhoti si duniya yahin khatam hoti hai... lekin achhi duas kabhi khatam nahi hotin.</p>
+ <button onclick="celebrate()">Surprise kholein 🎉</button>
+ <button class="secondary" onclick="restart()">Dobara shuru karein</button>
+</section>
+
+<footer>Made with love ♡ | Aap Ke Naam</footer>
+</main>
+
+<script>
+let page=0;
+const total=19;
+const gifts=[
+ "Aap ki har subah umeed aur roshni se bhari ho. 🌅",
+ "Aap ke har achhay khwab ko haqeeqat ban'nay ka mauqa mile. ✨",
+ "Aap ko zindagi mein hamesha sachay aur mukhlis log milain. 💗"
+];
+const wishes=[
+ "Allah Aap ke naseeb mein behtareen khushiyan likhay. Ameen. 🤲",
+ "Aap ke har qadam par asaani aur barkat ho. 🌷",
+ "Aap ka dil hamesha sukoon aur umeed se bhara rahe. ♡",
+ "Aap ke chehray ki muskurahat kabhi kam na ho. ✨",
+ "Aap ki mehnat khoobsurat kamyabi mein badlay. 🌟",
+ "Allah Aap ko har buri cheez se mehfooz rakhay. 🤍"
+];
+let opened=[false,false,false];
+let gameDone=false;
+function show(n){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById("s"+n).classList.add("active");
+ page=n;
+ document.getElementById("bar").style.width=((n)/(total-1)*100)+"%";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function next(){if(page<total-1)show(page+1)}
+function unlock(){
+ if(document.getElementById("pass").value==="love"){show(2)}
+ else{document.getElementById("error").textContent="Password dobara check karein. ❤️"}
+}
+document.getElementById("pass").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+function wish(){
+ document.getElementById("wishout").textContent="Aap ki wish ke liye dil se dua... Allah qabool farmaye! Ameen. 🤲";
+ confetti();
+}
+function openGift(i){
+ opened[i]=true;
+ document.getElementById("giftout").textContent=gifts[i];
+ if(opened.every(Boolean))document.getElementById("giftout").textContent+=" Teeno gifts Aap ke! 💝";
+}
+function hit(){
+ if(gameDone){document.getElementById("gameout").textContent="Aap jeet chukay hain! ❤️";return}
+ gameDone=true;
+ document.getElementById("target").textContent="💘";
+ document.getElementById("gameout").textContent="Wah! Nishana bilkul dil par laga. Aap jeet gaye!";
+ confetti();
+}
+function coupon(t){document.getElementById("couponout").textContent=t}
+function randomWish(){
+ document.getElementById("randomwish").textContent=wishes[Math.floor(Math.random()*wishes.length)];
+}
+function toast(t){
+ let el=document.getElementById("toast");el.textContent=t;el.style.display="block";
+ setTimeout(()=>el.style.display="none",2200);
+}
+function confetti(){
+ const symbols=["💗","✨","🌸","💛","🎉","♡"];
+ for(let i=0;i<38;i++){
+  let e=document.createElement("div");e.className="confetti";
+  e.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDelay=Math.random()*1.5+"s";
+  document.body.appendChild(e);setTimeout(()=>e.remove(),4500);
+ }
+}
+function celebrate(){confetti();toast("Happy Birthday! Dher saari duas aur mohabbat! ❤️")}
+function restart(){show(0);opened=[false,false,false];gameDone=false;document.getElementById("pass").value=""}
+for(let i=0;i<65;i++){
+ let s=document.createElement("span");s.className="star";s.textContent="✦";
+ s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";
+ s.style.fontSize=(5+Math.random()*10)+"px";
+ s.style.animationDelay=Math.random()*3+"s";
+ document.getElementById("stars").appendChild(s);
+}
+</script>
+</body>
+</html>
